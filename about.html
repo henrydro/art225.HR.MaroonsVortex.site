@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Henry Rolph
+        about.html (About page)
+        ART 225 Project 5 (new page)
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn about and contact the site and creator of MaroonsVortex.">
+    <title>About | MaroonsVortex</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&amp;family=Uncial+Antiqua&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===== HEADER: logo and main nav ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html"><img src="images/logo.svg" alt="MaroonsVortex home" width="292" height="30"></a>
+            <nav class="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="wip.html">WIP</a></li>
+                    <li><span class="soon">Shop <small>soon</small></span></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+
+        <!-- ABOUT: who makes the site and what it is -->
+        <section class="panel bill-frame corner-mark" aria-labelledby="about-title">
+            <p class="label">Series 2026</p>
+            <h1 id="about-title">About</h1>
+            <!-- Project 5: photo beside the about text, same image-beside-text layout as the Works panels -->
+            <div class="work">
+                <div class="tile-media">
+                    <img src="images/about-six-stair-night.webp" alt="Night photo of the site creator in the air over a six-stair set with a metal handrail, lit by a single light" width="1200" height="900">
+                </div>
+                <div class="work-text">
+                    <p>This site is made and maintained by me, Henry, as I study art and design and get better at various board sports. Currently, most of my work is focused on the intersection of societal power dramas, spirituality and personal experience.</p>
+                    <p>MaroonsVortex is a digital journal and storefront for my creative works, to be explored by you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT: message form (Web3Forms) and social links as buttons -->
+        <section class="panel bill-frame contact-card" aria-labelledby="contact-title">
+            <p class="label">Contact</p>
+            <h2 id="contact-title">Send a Message</h2>
+            <p>Contact me here if you would like to ask questions about my work, get a commissioned design, make a friend or get help with an order.</p>
+
+            <!-- Project 6: CONTACT FORM. Web3Forms (a form service) receives the message and emails it
+                 to maroonsvortex@gmail.com, since GitHub Pages can't process forms itself -->
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+
+                <!-- Web3Forms settings (hidden): account key and the sender name shown in the email -->
+                <input type="hidden" name="access_key" value="1e4aebea-5567-4830-b210-ffa7b66254f7">
+                <input type="hidden" name="from_name" value="MaroonsVortex site">
+
+                <!-- Honeypot: hidden from people by CSS; bots that tick it get rejected -->
+                <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+
+                <!-- Subject dropdown: its value becomes the email subject; changing it swaps the message hint (js/contact.js) -->
+                <label for="cf-topic">Subject</label>
+                <select id="cf-topic" name="subject" required onchange="topicHint()">
+                    <option value="">Choose a subject</option>
+                    <option value="MaroonsVortex: Clothing support">Clothing support</option>
+                    <option value="MaroonsVortex: Design commission">Design commission</option>
+                    <option value="MaroonsVortex: General inquiry">General inquiry</option>
+                    <option value="MaroonsVortex: Report a problem with site">Report a problem with site</option>
+                    <option value="MaroonsVortex: Personal message">Personal message</option>
+                </select>
+
+                <!-- Name, email, message: each has a label for screen readers and WAVE -->
+                <label for="cf-name">Name</label>
+                <input id="cf-name" type="text" name="name" placeholder="Your name" required>
+
+                <label for="cf-email">Email</label>
+                <input id="cf-email" type="email" name="email" placeholder="you@example.com" required>
+
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="6" placeholder="Pick a subject above, then write your message here." required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            <ul class="contact-links">
+                <li><a href="https://www.instagram.com/maroonsvortex/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.youtube.com/@maroonsvortex" target="_blank" rel="noopener">YouTube</a></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER: social links (fixed bar on desktop, end of page on phones) ===== -->
+    <footer class="site-footer">
+        <div class="wrapper footer-inner">
+            <ul class="footer-links">
+                <!-- Project 5: icons instead of words; the alt text gives each link its name for screen readers -->
+                <li><a href="https://www.instagram.com/maroonsvortex/" target="_blank" rel="noopener"><img src="images/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+                <li><a href="https://www.youtube.com/@maroonsvortex" target="_blank" rel="noopener"><img src="images/icon-youtube.svg" alt="YouTube" width="24" height="24"></a></li>
+            </ul>
+            <p class="serial">MV 2026 0001 A</p>
+            <p class="copyright">&copy; 2026 MaroonsVortex</p>
+        </div>
+    </footer>
+
+    <!-- Project 6: contact form script, changes the message hint to match the chosen subject -->
+    <script src="js/contact.js"></script>
+</body>
+
+</html>

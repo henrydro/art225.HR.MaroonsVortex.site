@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Henry Rolph
+        works.html (Works hub)
+        ART 225 Project 5 (refined from Project 4)
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="All types of media on MaroonsVortex.">
+    <title>Works | MaroonsVortex</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&amp;family=Uncial+Antiqua&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <!-- Project 5: click-to-play video posters (defer = run after the page is read) -->
+    <script src="js/video.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===== HEADER: logo and main nav ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html"><img src="images/logo.svg" alt="MaroonsVortex home" width="292" height="30"></a>
+            <nav class="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="works.html" aria-current="page">Works</a></li>
+                    <li><a href="wip.html">WIP</a></li>
+                    <li><span class="soon">Shop <small>soon</small></span></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+
+        <!-- HUB PANEL: the five section links around the vortex ring -->
+        <section class="panel full-screen corner-mark" aria-labelledby="works-title">
+            <div class="works-intro">
+                <p class="label">Series 2026</p>
+                <h1 id="works-title">Works</h1>
+                <p>All types of media on this site.</p>
+            </div>
+
+            <nav class="hub" aria-label="Work sections">
+                <a class="hub-link hub-art" href="#art">Art</a>
+                <a class="hub-link hub-video" href="#video">Video</a>
+                <div class="hub-ring" aria-hidden="true"></div>
+                <a class="hub-link hub-clothing" href="#clothing">Clothing</a>
+                <a class="hub-link hub-design" href="#design">Design</a>
+                <a class="hub-link hub-code" href="#code">Code</a>
+            </nav>
+
+            <p class="hub-hint">Click a section and see.</p>
+        </section>
+
+        <!-- SECTION PANELS: each opens when its hub link is clicked (CSS :target) -->
+        <section id="art" class="section-panel panel bill-frame" aria-labelledby="art-title">
+            <p class="label">Section</p>
+            <h2 id="art-title">Art</h2>
+            <p>Art works, personal.</p>
+
+            <article class="work work--art">
+                <div class="tile-media tile-media--portrait tile-media--fit">
+                    <img src="images/art-redon-period-piece.webp" alt="Pastel drawing in the style of Odilon Redon: a dark-haired figure in a flowing pale blue robe above a field of red flowers, on a soft blue and cream background" width="900" height="1360" loading="lazy">
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">Lady in the Mud</h3>
+                    <p>A pastel made in the style of Odilon Redon, painted for my ART 176 term paper.</p>
+                </div>
+            </article>
+
+            <article class="work work--art">
+                <div class="tile-media">
+                    <img src="images/art-misticthawizerd-album-cover.webp" alt="Album cover for MISTICthaWIZERD: hand-drawn flowers, vines, leaves and small green creatures around a hand, on a dark grey background" width="900" height="675" loading="lazy">
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">MISTICthaWIZERD Album Cover</h3>
+                    <p>Artwork of a mystical setting done for my friend's debut album.</p>
+                    <a class="tile-link" href="https://www.instagram.com/maroonsvortex/" target="_blank" rel="noopener">View on Instagram</a>
+                </div>
+            </article>
+
+            <!-- Project 5: jump straight to another section without scrolling back up to the hub -->
+            <nav class="section-jump" aria-label="Other sections">
+                <a href="#art" aria-current="true">Art</a>
+                <a href="#video">Video</a>
+                <a href="#clothing">Clothing</a>
+                <a href="#design">Design</a>
+                <a href="#code">Code</a>
+            </nav>
+        </section>
+
+        <section id="video" class="section-panel panel bill-frame" aria-labelledby="video-title">
+            <p class="label">Section</p>
+            <h2 id="video-title">Video</h2>
+            <p>Video works, on YouTube as well.</p>
+
+            <article class="work work--video">
+                <div class="tile-media tile-media--video">
+                    <!-- Project 5: poster button; js/video.js swaps it for the YouTube player when clicked -->
+                    <button class="video-poster" type="button" data-video="2L7AqOVstkg" data-title="Italia Italia Italia (YouTube video)" aria-label="Play Italia Italia Italia">
+                        <img src="images/video-italia-poster.webp" alt="" width="900" height="675" loading="lazy">
+                    </button>
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">Italia Italia Italia</h3>
+                    <p>Edit of a visit to Italy, made in 2022.</p>
+                    <a class="tile-link" href="https://www.youtube.com/watch?v=2L7AqOVstkg" target="_blank" rel="noopener">Watch on YouTube</a>
+                </div>
+            </article>
+
+            <article class="work work--video">
+                <div class="tile-media tile-media--video">
+                    <!-- Project 5: poster button; js/video.js swaps it for the YouTube player when clicked -->
+                    <button class="video-poster" type="button" data-video="qHpFk5qY9TU" data-title="The Iphon Video (YouTube video)" aria-label="Play The Iphon Video">
+                        <img class="poster-sketch" src="images/video-iphone-video-sketch.webp" alt="" width="900" height="1378" loading="lazy">
+                    </button>
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">The Iphon Video</h3>
+                    <p>Edit comprised of clips from my phone, made in 2022.</p>
+                    <a class="tile-link" href="https://www.youtube.com/watch?v=qHpFk5qY9TU" target="_blank" rel="noopener">Watch on YouTube</a>
+                </div>
+            </article>
+
+            <!-- Project 5: jump straight to another section without scrolling back up to the hub -->
+            <nav class="section-jump" aria-label="Other sections">
+                <a href="#art">Art</a>
+                <a href="#video" aria-current="true">Video</a>
+                <a href="#clothing">Clothing</a>
+                <a href="#design">Design</a>
+                <a href="#code">Code</a>
+            </nav>
+        </section>
+
+        <section id="clothing" class="section-panel panel bill-frame" aria-labelledby="clothing-title">
+            <p class="label">Section</p>
+            <h2 id="clothing-title">Clothing</h2>
+            <p>Clothing works, for purchase or for preview.</p>
+
+            <article class="work work--clothing">
+                <div class="tile-media">
+                    <img src="images/clothing-artist-face-tee.webp" alt="Yellow T-shirt laid flat on grass, printed with a black and white face wearing a checkered bucket hat, with small lettering below" width="900" height="990" loading="lazy">
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">Artist Face Tee</h3>
+                    <p>Old T-shirt made for my defunct clothing brand.</p>
+                </div>
+            </article>
+
+            <!-- Project 5: jump straight to another section without scrolling back up to the hub -->
+            <nav class="section-jump" aria-label="Other sections">
+                <a href="#art">Art</a>
+                <a href="#video">Video</a>
+                <a href="#clothing" aria-current="true">Clothing</a>
+                <a href="#design">Design</a>
+                <a href="#code">Code</a>
+            </nav>
+        </section>
+
+        <section id="design" class="section-panel panel bill-frame" aria-labelledby="design-title">
+            <p class="label">Section</p>
+            <h2 id="design-title">Design</h2>
+            <p>Design works, including commissioned.</p>
+
+            <article class="work work--design">
+                <div class="tile-media tile-media--mark">
+                    <img src="images/favicon.svg" alt="The MaroonsVortex favicon: the vortex mark from the logo in wine on a bronze star shape" width="240" height="240" loading="lazy">
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">MaroonsVortex Favicon</h3>
+                    <p>My favicon created for this website.</p>
+                </div>
+            </article>
+
+            <!-- Project 5: jump straight to another section without scrolling back up to the hub -->
+            <nav class="section-jump" aria-label="Other sections">
+                <a href="#art">Art</a>
+                <a href="#video">Video</a>
+                <a href="#clothing">Clothing</a>
+                <a href="#design" aria-current="true">Design</a>
+                <a href="#code">Code</a>
+            </nav>
+        </section>
+
+        <section id="code" class="section-panel panel bill-frame" aria-labelledby="code-title">
+            <p class="label">Section</p>
+            <h2 id="code-title">Code</h2>
+            <p>Code works, available to download.</p>
+
+            <article class="work work--code">
+                <div class="tile-media">
+                    <img src="images/code-seasonwheel.webp" alt="Screenshot of the season wheel: a dark blue circular calendar with numbered days around the edge, a ring of moon phases and planet symbols near the center" width="900" height="675" loading="lazy">
+                </div>
+                <div class="work-text">
+                    <h3 class="tile-title">Season Wheel</h3>
+                    <p>A calendar system that runs in a browser window, designed around 5 seasons and planetary alignments.</p>
+                    <!-- Project 5: placeholder until the Season Wheel file is finished; a span, not a link, so it can't be clicked -->
+                    <span class="download-soon">Download (coming soon)</span>
+                </div>
+            </article>
+
+            <!-- Project 5: jump straight to another section without scrolling back up to the hub -->
+            <nav class="section-jump" aria-label="Other sections">
+                <a href="#art">Art</a>
+                <a href="#video">Video</a>
+                <a href="#clothing">Clothing</a>
+                <a href="#design">Design</a>
+                <a href="#code" aria-current="true">Code</a>
+            </nav>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER: social links (fixed bar on desktop, end of page on phones) ===== -->
+    <footer class="site-footer">
+        <div class="wrapper footer-inner">
+            <ul class="footer-links">
+                <!-- Project 5: icons instead of words; the alt text gives each link its name for screen readers -->
+                <li><a href="https://www.instagram.com/maroonsvortex/" target="_blank" rel="noopener"><img src="images/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+                <li><a href="https://www.youtube.com/@maroonsvortex" target="_blank" rel="noopener"><img src="images/icon-youtube.svg" alt="YouTube" width="24" height="24"></a></li>
+            </ul>
+            <p class="serial">MV 2026 0001 A</p>
+            <p class="copyright">&copy; 2026 MaroonsVortex</p>
+        </div>
+    </footer>
+</body>
+
+</html>

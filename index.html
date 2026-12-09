@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Henry Rolph
+        index.html (Home page)
+        ART 225 Project 5 (refined from Project 4)
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MaroonsVortex is a journal of media: art, video, design, clothing and code.">
+    <title>Home | MaroonsVortex</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&amp;family=Uncial+Antiqua&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===== HEADER: logo and main nav ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html"><img src="images/logo.svg" alt="MaroonsVortex home" width="292" height="30"></a>
+            <nav class="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="wip.html">WIP</a></li>
+                    <li><span class="soon">Shop <small>soon</small></span></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+
+        <!-- HERO: newest artwork behind the site statement, fills the first screen -->
+        <section class="hero full-screen" aria-labelledby="hero-title">
+            <img class="hero-image" src="images/hero-pink-hotel-trees.webp" alt="Pink Hotel Trees: tree branches at night in flat magenta, wine and deep blue" width="400" height="310">
+            <p class="label">Series 2026</p>
+            <h1 id="hero-title">MaroonsVortex Media Journal</h1>
+            <!-- Project 5: link down to the news-board, so visitors know there is more below the first screen -->
+            <a class="hero-link" href="#featured">See the Media</a>
+        </section>
+
+        <!-- FEATURED NEWS-BOARD: the newest item from each section, linking to the Works page -->
+        <section id="featured" class="featured panel corner-mark" aria-labelledby="featured-title">
+            <h2 id="featured-title">Featured</h2>
+
+            <div class="news-board">
+
+                <article class="tile tile--art">
+                    <p class="label">Art</p>
+                    <div class="tile-media tile-media--fit">
+                        <img src="images/art-redon-period-piece.webp" alt="Pastel drawing in the style of Odilon Redon: a dark-haired figure in a flowing pale blue robe above a field of red flowers, on a soft blue and cream background" width="900" height="1360" loading="lazy">
+                    </div>
+                    <h3 class="tile-title">Lady in the Mud</h3>
+                    <p>Art works, personal.</p>
+                    <a class="tile-link" href="works.html#art">See Art</a>
+                </article>
+
+                <article class="tile tile--video">
+                    <p class="label">Video</p>
+                    <div class="tile-media tile-media--video">
+                        <img src="images/video-italia-poster.webp" alt="Video poster: a dim museum hall with a large round stained glass window lit at the center, white statues on both sides, and the words italia italia italia above it" width="900" height="675" loading="lazy">
+                    </div>
+                    <h3 class="tile-title">Italia Italia Italia</h3>
+                    <p>Video works, on YouTube as well.</p>
+                    <a class="tile-link" href="works.html#video">See Video</a>
+                </article>
+
+                <article class="tile tile--design">
+                    <p class="label">Design</p>
+                    <div class="tile-media tile-media--mark">
+                        <img src="images/favicon.svg" alt="The MaroonsVortex favicon: the vortex mark from the logo in wine on a bronze star shape" width="240" height="240" loading="lazy">
+                    </div>
+                    <h3 class="tile-title">MaroonsVortex Favicon</h3>
+                    <p>Design works, including commissioned.</p>
+                    <a class="tile-link" href="works.html#design">See Design</a>
+                </article>
+
+                <article class="tile tile--code">
+                    <p class="label">Code</p>
+                    <div class="tile-media">
+                        <img src="images/code-seasonwheel.webp" alt="Screenshot of the season wheel: a dark blue circular calendar with numbered days around the edge, a ring of moon phases and planet symbols near the center" width="900" height="675" loading="lazy">
+                    </div>
+                    <h3 class="tile-title">Season Wheel</h3>
+                    <p>Code works, available to download.</p>
+                    <a class="tile-link" href="works.html#code">See Code</a>
+                </article>
+
+                <article class="tile tile--clothing">
+                    <p class="label">Clothing</p>
+                    <div class="tile-media">
+                        <img src="images/clothing-artist-face-tee.webp" alt="Yellow T-shirt laid flat on grass, printed with a black and white face wearing a checkered bucket hat, with small lettering below" width="900" height="990" loading="lazy">
+                    </div>
+                    <h3 class="tile-title">Artist Face Tee</h3>
+                    <p>Clothing works, for purchase or for preview.</p>
+                    <a class="tile-link" href="works.html#clothing">See Clothing</a>
+                </article>
+
+                <article class="tile tile--wip">
+                    <p class="label">WIP</p>
+                    <div class="tile-media tile-media--fit">
+                        <img src="images/wip-ennuye-poster.webp" alt="Ennuye poster: a person in a red jacket holding a flare in a snowy forest, with the title Ennuye, the words A Film By and the MaroonsVortex wordmark and mark" width="768" height="1024" loading="lazy">
+                    </div>
+                    <h3 class="tile-title">Ennuye, Coming Soon</h3>
+                    <p>Works in progress that will appear on this site soon.</p>
+                    <a class="tile-link" href="wip.html">See WIP</a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER: social links (fixed bar on desktop, end of page on phones) ===== -->
+    <footer class="site-footer">
+        <div class="wrapper footer-inner">
+            <ul class="footer-links">
+                <!-- Project 5: icons instead of words; the alt text gives each link its name for screen readers -->
+                <li><a href="https://www.instagram.com/maroonsvortex/" target="_blank" rel="noopener"><img src="images/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+                <li><a href="https://www.youtube.com/@maroonsvortex" target="_blank" rel="noopener"><img src="images/icon-youtube.svg" alt="YouTube" width="24" height="24"></a></li>
+            </ul>
+            <p class="serial">MV 2026 0001 A</p>
+            <p class="copyright">&copy; 2026 MaroonsVortex</p>
+        </div>
+    </footer>
+</body>
+
+</html>

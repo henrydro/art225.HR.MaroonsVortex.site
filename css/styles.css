@@ -1,0 +1,1050 @@
+/* =========================================================
+   MaroonsVortex stylesheet (new dollar-bill style)
+   Henry Rolph
+   styles.css, used by index.html and works.html
+   ART 225 Project 5 (refined from Project 4)
+   Every Project 5 change is marked with a "Project 5:" comment.
+
+   HOW THIS FILE IS ORGANIZED
+   Mobile first: every rule above the media queries is the
+   phone layout. The two media queries at the bottom only
+   change what needs to change on bigger screens:
+     768px and up: nav moves into the header, footer becomes
+                   a fixed bar, bigger type, 2-column news-board
+     900px and up: 3-column news-board
+   ========================================================= */
+
+
+/* ===== 1. RESET =====
+   Removes browser default spacing, makes sizes include padding and border,
+   and keeps images inside their containers. */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ===== 2. VARIABLES =====
+   Colors from the dollar bill, the guilloche tile, the heights of the fixed bars,
+   and the gaps of guilloche between things. Used everywhere with var(--name). */
+
+:root {
+    --paper: #ECE3C6;
+    --ink: #0F2500;
+    --wine: #5C1838;
+    --sage: #89A783;
+    --sage-deep: #3E6B59;
+
+    --web: url("../images/web-guilloche-traced.webp");
+
+    --header-h: 4rem;
+    --footer-h: 3.85rem;
+
+    --gap: 10px;
+    --gap-board: 20px;
+
+    /* Project 5: cut-out corners. --corner is the radius of the cut (bigger from 768px up);
+       --corner-art is my guilloche favicon, made in Affinity */
+    --corner: 32px;
+    --corner-art: url("../images/guilloche-favicon.svg");
+}
+
+
+/* ===== 3. PAGE BASICS =====
+   Fonts, colors and spacing for the whole page. The guilloche is one background
+   image on body, repeated (tiled) behind everything. Also the skip link and labels. */
+
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+body {
+    font-family: "Chivo", sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+    background-color: var(--paper);
+    /* Project 5 (instructor feedback): on phones the guilloche is softened by a
+       see-through paper layer on top, so it doesn't pull the eye from the artwork.
+       The 768px query switches back to the full-strength pattern. */
+    background-image: linear-gradient(rgba(236, 227, 198, 0.45), rgba(236, 227, 198, 0.45)), var(--web);
+    background-size: 400px;
+}
+
+h1, h2, h3 {
+    font-family: "Uncial Antiqua", serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--wine);
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.25rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    max-width: 65ch;
+}
+
+a {
+    color: var(--sage-deep);
+    /* Project 5: subtle fade when a link changes color on hover or focus */
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+/* Project 5: links on paper turn wine on hover, so the pointer gets feedback */
+a:hover {
+    color: var(--wine);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--sage-deep);
+    outline-offset: 3px;
+}
+
+/* Project 5: on the wine bars and hero, the deep sage focus ring was only 2.1:1
+   against wine and hard to see with the keyboard; paper is 9.96:1 */
+.site-header a:focus-visible,
+.main-nav a:focus-visible,
+.site-footer a:focus-visible,
+.hero a:focus-visible {
+    outline-color: var(--paper);
+}
+
+.wrapper {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 20;
+    padding: 0.5rem 1rem;
+    background-color: var(--paper);
+    color: var(--wine);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    margin-bottom: 0.5rem;
+}
+
+
+/* ===== 4. PANELS =====
+   Framed sheets of paper sitting on the guilloche (news-board, hub, section panels).
+   At most 75rem wide and centered. .bill-frame adds the thin inner line. */
+
+.panel {
+    width: calc(100% - 2 * var(--gap));
+    max-width: 75rem;
+    margin: var(--gap-board) auto 0;
+    padding: 1.25rem;
+    background-color: var(--paper);
+    border: 5px solid var(--ink);
+}
+
+/* Project 5: CUT-OUT CORNERS, as if each corner of the page was cut away.
+   A circle centered on each corner point (radius --corner) is removed from the panel,
+   so the guilloche page shows through the quarter-circle notch. A thin ink line
+   follows the curve, and the favicon art sits inside the notch.
+   How it works:
+   1. background: the art and the ink curves are painted onto the panel corners.
+      background-origin: border-box measures positions from the outer edge.
+   2. mask: decides which parts of the panel are visible. The four radial gradients
+      are see-through inside each corner circle and solid everywhere else;
+      "intersect" combines them so all four corners are cut. The art is added back
+      on top ("add"), so it stays visible inside its notch.
+   Every panel gets the cut, but the mark only shows on panels with the class
+   corner-mark in their HTML (the top panel of each page and the Featured board).
+   --mark is "none" (no image) by default; .corner-mark switches it to the art. */
+.panel {
+    --mark: none;
+}
+
+.corner-mark {
+    --mark: var(--corner-art);
+}
+
+.panel {
+    /* The mark sits 5px in from both edges (clear of the 5px ink border, which is
+       drawn on top of backgrounds) at half the cut's radius, which leaves a clear
+       gap between the mark and the curved line */
+    --art-size: calc(var(--corner) / 2);
+
+    background-origin: border-box;
+    background-image:
+        var(--mark), var(--mark), var(--mark), var(--mark),
+        radial-gradient(circle at 0 0, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner)),
+        radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner)),
+        radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner)),
+        radial-gradient(circle at 100% 100%, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner));
+    background-position: left 5px top 5px, right 5px top 5px, left 5px bottom 5px, right 5px bottom 5px, 0 0, 0 0, 0 0, 0 0;
+    background-size: var(--art-size), var(--art-size), var(--art-size), var(--art-size), 100%, 100%, 100%, 100%;
+    background-repeat: no-repeat;
+
+    mask:
+        var(--mark) left 5px top 5px / var(--art-size) no-repeat,
+        var(--mark) right 5px top 5px / var(--art-size) no-repeat,
+        var(--mark) left 5px bottom 5px / var(--art-size) no-repeat,
+        var(--mark) right 5px bottom 5px / var(--art-size) no-repeat,
+        radial-gradient(circle at 100% 100%, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
+        radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
+        radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
+        radial-gradient(circle at 0 0, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px));
+    mask-composite: add, add, add, add, intersect, intersect, intersect, add;
+}
+
+
+/* ===== 5. HEADER AND NAV =====
+   Wine bars fixed to the edges of the window. On phones the nav is a bar fixed
+   to the bottom of the screen; the 768px query moves it into the header. */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    height: var(--header-h);
+    background-color: var(--wine);
+    border-bottom: 6px double var(--sage);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 75rem;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.logo img {
+    width: auto;
+    height: 2.25rem;
+}
+
+.main-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--wine);
+    border-top: 6px double var(--sage);
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    padding: 0;
+}
+
+.main-nav a,
+.main-nav .soon {
+    display: block;
+    padding: 1rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--paper);
+    border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: var(--sage);
+}
+
+/* Project 5: the current page gets the sage underline on phones too
+   (before, it only turned sage, which looked like the dimmed items) */
+.main-nav a[aria-current="page"] {
+    color: var(--paper);
+    border-bottom-color: var(--sage);
+}
+
+/* Project 5: pages that don't exist yet. A solid muted pink replaces opacity 0.55
+   (which failed contrast at 4.01:1; this is 5.2:1), and a visible "soon" replaces
+   the hover-only title tooltip, which phones and screen readers never showed. */
+.main-nav .soon {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    color: #BE9DA4;
+    line-height: 1.3;
+    text-align: center;
+    cursor: default;
+}
+
+.main-nav .soon small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+
+/* ===== 6. FOOTER =====
+   Social links, a serial number like a bill's, and the copyright.
+   Project 5: before, the footer was hidden on phones, so Instagram and YouTube
+   could not be reached at all on a phone. Now on phones it sits at the end of the
+   page (not fixed) with big tap targets, above the bottom nav bar.
+   The 768px query turns it back into the fixed bar. */
+
+.site-footer {
+    margin-bottom: var(--footer-h);
+    padding: 1rem 0;
+    background-color: var(--wine);
+    border-top: 6px double var(--sage);
+    color: var(--paper);
+    font-size: 0.85rem;
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+}
+
+/* Project 5: the footer links are now sage icons (24px) with tap padding around them */
+.footer-links a {
+    display: block;
+    padding: 0.6rem;
+}
+
+.footer-links img {
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: transform 0.2s;
+}
+
+/* Project 5: icons grow slightly on hover */
+.footer-links a:hover img {
+    transform: scale(1.15);
+}
+
+.serial {
+    font-family: monospace;
+    letter-spacing: 0.15em;
+    color: var(--sage);
+}
+
+.serial,
+.copyright {
+    margin-bottom: 0;
+}
+
+
+/* ===== 7. MAIN AREA AND FIRST SCREEN =====
+   main's padding keeps content out from under the fixed bars.
+   .full-screen makes the first block (hero, hub) fill the space between the bars:
+   100svh is the screen height, minus both bars and a 10px gap above and below. */
+
+main {
+    padding: calc(var(--header-h) + var(--gap)) var(--gap) var(--gap-board);
+}
+
+.full-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--header-h) - var(--footer-h) - 2 * var(--gap));
+    margin-top: 0;
+}
+
+
+/* ===== 8. HOME: HERO =====
+   My newest artwork behind the site statement. The image sits behind the text
+   (z-index -1) at 40% opacity, so the wine background darkens it. */
+
+.hero {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    padding: 2.5rem 1.5rem;
+    background-color: var(--wine);
+    border: 5px solid var(--ink);
+    outline: 1px solid var(--paper);
+    outline-offset: -12px;
+}
+
+.hero-image {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+    image-rendering: pixelated;
+}
+
+.hero .label {
+    color: var(--sage);
+}
+
+.hero h1 {
+    max-width: 18ch;
+    margin-bottom: 0;
+    font-size: 2rem;
+    color: var(--paper);
+}
+
+/* Project 5: button-style link under the statement, pointing to the news-board */
+.hero-link {
+    align-self: flex-start;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--paper);
+    color: var(--paper);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.hero-link:hover {
+    background-color: var(--paper);
+    color: var(--wine);
+}
+
+
+/* ===== 9. HOME: FEATURED NEWS-BOARD =====
+   Grid of tiles: one column on phones, in the order from my mobile wireframe. */
+
+.featured h2 {
+    margin-bottom: 1.5rem;
+}
+
+.news-board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.tile--video    { order: 1; }
+.tile--clothing { order: 2; }
+.tile--art      { order: 3; }
+.tile--design   { order: 4; }
+.tile--code     { order: 5; }
+.tile--wip      { order: 6; }
+
+
+/* ===== 10. TILES AND WORKS (shared by both pages) =====
+   Each tile and work stacks its parts with flexbox. Image boxes are 4:3 with a small
+   bill frame; .tile-media--video makes a 16:9 box and .tile-media--mark shows a logo whole.
+   overflow: hidden crops images of a different shape to fit the box. */
+
+.tile,
+.work-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.tile .label,
+.tile p,
+.work-text p {
+    margin-bottom: 0;
+}
+
+.tile-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: -7px;
+    background-color: var(--paper);
+}
+
+.tile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tile-media--video {
+    aspect-ratio: 16 / 9;
+}
+
+.tile-media iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Project 5: CLICK-TO-PLAY VIDEO POSTERS (see js/video.js).
+   The poster is a button filling the 16:9 box, with the image inside it.
+   ::before draws a wine circle and ::after a paper triangle in its middle: the play sign. */
+.video-poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.video-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-poster::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4rem;
+    height: 4rem;
+    margin: -2rem 0 0 -2rem;
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    background-color: var(--wine);
+    transition: transform 0.2s;
+}
+
+.video-poster::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -0.75rem 0 0 -0.4rem;
+    border-style: solid;
+    border-width: 0.75rem 0 0.75rem 1.2rem;
+    border-color: transparent transparent transparent var(--paper);
+}
+
+/* Project 5: the play circle grows a little on hover or keyboard focus */
+.video-poster:hover::before,
+.video-poster:focus-visible::before {
+    transform: scale(1.12);
+}
+
+/* inset ring, because the box's overflow: hidden would cut off an outside one */
+.video-poster:focus-visible {
+    outline: 3px solid var(--sage-deep);
+    outline-offset: -8px;
+}
+
+/* the sketchbook poster is cropped to the drawing, near the top of the page */
+.poster-sketch {
+    object-position: center 30%;
+}
+
+.tile-media--mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tile-media--mark img {
+    width: 45%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Project 5: tall pieces (the pastel, the Ennuye poster) get a 3:4 box, and
+   --fit shows the whole image inside its box instead of cropping it */
+.tile-media--portrait {
+    aspect-ratio: 3 / 4;
+}
+
+.tile-media--fit img {
+    object-fit: contain;
+}
+
+
+.tile-title {
+    font-size: 1.35rem;
+    margin-bottom: 0;
+}
+
+.tile-link {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* Project 5 (peer and instructor feedback): the whole home tile is clickable, not
+   just the small "See ..." link. The link's ::after is stretched over the tile
+   (which is position: relative), so a tap on the image or title opens the section. */
+.tile {
+    position: relative;
+}
+
+.tile .tile-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.tile .tile-link:focus-visible {
+    outline: none;
+}
+
+.tile .tile-link:focus-visible::after {
+    outline: 3px solid var(--sage-deep);
+    outline-offset: 6px;
+}
+
+/* Project 5: slight zoom on the image when the tile is hovered, as a "this is clickable" cue */
+.tile-media img {
+    transition: transform 0.3s;
+}
+
+.tile:hover .tile-media img {
+    transform: scale(1.04);
+}
+
+.tile:hover .tile-title {
+    color: var(--sage-deep);
+}
+
+/* Project 5: the Code download placeholder. Shaped like a button but dashed and
+   not a link, so it reads as "not ready yet" instead of a broken button */
+.download-soon {
+    align-self: flex-start;
+    padding: 0.6rem 0.9rem;
+    border: 2px dashed var(--sage-deep);
+    color: var(--sage-deep);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: default;
+}
+
+.soon-note {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--sage-deep);
+}
+
+
+/* ===== 11. WORKS: HUB =====
+   The five section links around the vortex ring, placed with named grid areas.
+   The ring and vertical spacing use vh so the hub fits short windows;
+   text and buttons stay in rem so they stay readable and zoom. */
+
+.works-intro {
+    margin-bottom: 2vh;
+}
+
+.hub {
+    display: grid;
+    /* Project 5: the two middle columns are only as wide as the ring (auto) and the
+       outer two share the rest (minmax(0, 1fr) keeps them equal even with the long
+       word CLOTHING), so Video and Clothing reach right up to the ring */
+    grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    /* Project 5: the buttons now stretch to fill their areas: Art spans the whole top row,
+       Video and Clothing run from the ring out to the panel edge, and Design and Code
+       each take half of the bottom row. stretch (instead of center) makes each
+       button fill its grid area. The 44rem cap was removed so the hub fills the panel. */
+    grid-template-areas:
+        "art    art    art    art     "
+        "video  ring   ring   clothing"
+        "design design code   code    ";
+    align-items: center;
+    justify-items: stretch;
+    gap: 2vh 0.5rem;
+    width: 100%;
+    margin: 0 auto 3vh;
+}
+
+.hub-art      { grid-area: art; }
+.hub-video    { grid-area: video; }
+.hub-ring     { grid-area: ring; }
+.hub-clothing { grid-area: clothing; }
+.hub-design   { grid-area: design; }
+.hub-code     { grid-area: code; }
+
+.hub-ring {
+    justify-self: center;
+    width: 7rem;
+    aspect-ratio: 1 / 1;
+    border: 2.5rem solid var(--wine);
+    border-radius: 50%;
+    background-color: var(--paper);
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink);
+}
+
+.hub-link {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 0.25rem;
+    border: 2px solid var(--wine);
+    background-color: var(--paper);
+    color: var(--wine);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.hub-link:hover,
+.hub-link:focus-visible {
+    background-color: var(--wine);
+    color: var(--paper);
+}
+
+.hub-hint {
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* ===== 12. WORKS: SECTION PANELS =====
+   Hidden until clicked: href="#art" makes id="art" the :target, which shows it.
+   Each work is image on top, text below (side by side from 768px up). */
+
+.section-panel {
+    display: none;
+}
+
+.section-panel:target {
+    display: block;
+}
+
+.section-panel h2 {
+    margin-bottom: 0.75rem;
+}
+
+/* Project 5: row of section buttons at the bottom of each Works panel,
+   in deep sage so they read as a smaller, secondary nav next to the wine hub;
+   the open section is filled deep sage */
+.section-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sage);
+}
+
+/* Project 5: the About page social links use the same sage button style */
+/* Project 5: the contact card is centered; its small CONTACT label stays at the left */
+.contact-card {
+    text-align: center;
+}
+
+.contact-card .label {
+    margin-left: 0;
+    text-align: left;
+}
+
+.contact-card p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-card .contact-links {
+    justify-content: center;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.section-jump a,
+.contact-links a,
+.contact-form button {
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--sage-deep);
+    color: var(--sage-deep);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.section-jump a:hover,
+.section-jump a[aria-current="true"],
+.contact-links a:hover,
+.contact-form button:hover {
+    background-color: var(--sage-deep);
+    color: var(--paper);
+}
+
+/* Project 6: CONTACT FORM. Fields stack in a column inside the centered contact card,
+   text left-aligned so labels sit right above their fields */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 32rem;
+    margin: 1.5rem auto;
+    text-align: left;
+}
+
+/* labels use the same small tracked uppercase style as the panel labels */
+.contact-form label {
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+}
+
+/* fields: ink bill-frame border on paper; font: inherit so they use Chivo, and 1rem
+   keeps phones from zooming in when a field is tapped */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 2px solid var(--ink);
+    background-color: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* placeholder hints: darker than the browser's pale gray so they stay readable on paper */
+.contact-form ::placeholder {
+    color: rgba(15, 37, 0, 0.65);
+}
+
+/* keyboard focus: same deep sage ring the links use */
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible {
+    outline: 3px solid var(--sage-deep);
+    outline-offset: 3px;
+}
+
+/* send button: shares the outline button style above, centered under the fields */
+.contact-form button {
+    align-self: center;
+    margin-top: 1.5rem;
+    background-color: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* honeypot: hidden from people, screen readers and the Tab key */
+.honeypot {
+    display: none;
+}
+
+.work {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin: 1.5rem 0;
+}
+
+/* Project 5: a thin sage rule between entries when works are stacked (WIP journal) */
+.work + .work {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sage);
+}
+
+
+/* =========================================================
+   13. MEDIA QUERIES: bigger screens
+   ========================================================= */
+
+/* ----- 768px and up: tablets and computers ----- */
+@media (min-width: 768px) {
+
+    :root {
+        --header-h: 4.5rem;
+        --footer-h: 2.75rem;
+        --corner: 48px;
+    }
+
+    /* Project 5: full-strength guilloche on bigger screens */
+    body {
+        background-image: var(--web);
+    }
+
+    /* Project 5 (peer feedback): bigger tile titles so the desktop grid reads title-first */
+    .tile-title {
+        font-size: 1.6rem;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    .header-inner {
+        justify-content: space-between;
+    }
+
+    .logo img {
+        height: 2.75rem;
+    }
+
+    .main-nav {
+        position: static;
+        background-color: transparent;
+        border-top: none;
+    }
+
+    .main-nav ul {
+        gap: 1.75rem;
+    }
+
+    .main-nav a,
+    .main-nav .soon {
+        padding: 0.5rem 0;
+        font-size: 0.85rem;
+        letter-spacing: 0.15em;
+    }
+
+    .main-nav .soon {
+        padding: 0;
+    }
+
+    /* Project 5: the footer becomes the fixed bottom bar again on bigger screens */
+    .site-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        margin-bottom: 0;
+        padding: 0.5rem 0;
+    }
+
+    .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .footer-links a {
+        padding: 0.2rem;
+    }
+
+    .footer-links img {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    main {
+        padding-bottom: calc(var(--footer-h) + var(--gap-board));
+    }
+
+    .panel {
+        padding: 2rem;
+    }
+
+    .hero {
+        padding: 5rem 4rem;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .news-board {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tile {
+        order: 0;
+    }
+
+    .tile--clothing .tile-media,
+    .work--clothing .tile-media {
+        aspect-ratio: 3 / 4;
+    }
+
+
+    .hub {
+        gap: 2vh 1rem;
+    }
+
+    /* Project 5: on bigger screens the ring grows with the window height */
+    .hub-ring {
+        width: 22vh;
+        border-width: 5vh;
+    }
+
+    .hub-link {
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+    }
+
+    .work {
+        grid-template-columns: 1fr 1.1fr;
+    }
+}
+
+/* ----- 900px and up: wide screens ----- */
+@media (min-width: 900px) {
+
+    .news-board {
+        grid-template-columns: 1fr 1.35fr 1fr;
+    }
+}
+
+/* ----- Project 5: visitors who ask their system for less motion get no image zoom ----- */
+@media (prefers-reduced-motion: reduce) {
+
+    .tile:hover .tile-media img {
+        transform: none;
+    }
+}
