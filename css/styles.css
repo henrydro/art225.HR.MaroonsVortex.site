@@ -1,9 +1,9 @@
 /* =========================================================
    MaroonsVortex stylesheet (new dollar-bill style)
    Henry Rolph
-   styles.css, used by index.html and works.html
-   ART 225 Project 5 (refined from Project 4)
-   Every Project 5 change is marked with a "Project 5:" comment.
+   styles.css, used by all four pages
+   ART 225 Project 6 (refined from Projects 4 and 5)
+   Changes are marked with "Project 5:" or "Project 6:" comments.
 
    HOW THIS FILE IS ORGANIZED
    Mobile first: every rule above the media queries is the
@@ -119,7 +119,6 @@ a:focus-visible {
 /* Project 5: on the wine bars and hero, the deep sage focus ring was only 2.1:1
    against wine and hard to see with the keyboard; paper is 9.96:1 */
 .site-header a:focus-visible,
-.main-nav a:focus-visible,
 .site-footer a:focus-visible,
 .hero a:focus-visible {
     outline-color: var(--paper);
@@ -158,16 +157,7 @@ a:focus-visible {
 
 /* ===== 4. PANELS =====
    Framed sheets of paper sitting on the guilloche (news-board, hub, section panels).
-   At most 75rem wide and centered. .bill-frame adds the thin inner line. */
-
-.panel {
-    width: calc(100% - 2 * var(--gap));
-    max-width: 75rem;
-    margin: var(--gap-board) auto 0;
-    padding: 1.25rem;
-    background-color: var(--paper);
-    border: 5px solid var(--ink);
-}
+   At most 75rem wide and centered. */
 
 /* Project 5: CUT-OUT CORNERS, as if each corner of the page was cut away.
    A circle centered on each corner point (radius --corner) is removed from the panel,
@@ -184,14 +174,15 @@ a:focus-visible {
    corner-mark in their HTML (the top panel of each page and the Featured board).
    --mark is "none" (no image) by default; .corner-mark switches it to the art. */
 .panel {
+    width: calc(100% - 2 * var(--gap));
+    max-width: 75rem;
+    margin: var(--gap-board) auto 0;
+    padding: 1.25rem;
+    background-color: var(--paper);
+    border: 5px solid var(--ink);
+
     --mark: none;
-}
 
-.corner-mark {
-    --mark: var(--corner-art);
-}
-
-.panel {
     /* The mark sits 5px in from both edges (clear of the 5px ink border, which is
        drawn on top of backgrounds) at half the cut's radius, which leaves a clear
        gap between the mark and the curved line */
@@ -218,6 +209,10 @@ a:focus-visible {
         radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
         radial-gradient(circle at 0 0, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px));
     mask-composite: add, add, add, add, intersect, intersect, intersect, add;
+}
+
+.corner-mark {
+    --mark: var(--corner-art);
 }
 
 
@@ -361,6 +356,25 @@ a:focus-visible {
     transform: scale(1.15);
 }
 
+/* Project 6: Contact text link in the footer, in paper so it reads on wine
+   (the default deep sage link color is only 2.1:1 on wine) */
+.footer-links {
+    align-items: center;
+}
+
+.footer-links .footer-contact {
+    color: var(--paper);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.footer-links .footer-contact:hover {
+    color: var(--sage);
+}
+
 .serial {
     font-family: monospace;
     letter-spacing: 0.15em;
@@ -501,6 +515,7 @@ main {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s;
 }
 
 .tile-media--video {
@@ -526,12 +541,6 @@ main {
     border: 0;
     background: none;
     cursor: pointer;
-}
-
-.video-poster img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .video-poster::before {
@@ -598,7 +607,6 @@ main {
     object-fit: contain;
 }
 
-
 .tile-title {
     font-size: 1.35rem;
     margin-bottom: 0;
@@ -632,10 +640,6 @@ main {
 }
 
 /* Project 5: slight zoom on the image when the tile is hovered, as a "this is clickable" cue */
-.tile-media img {
-    transition: transform 0.3s;
-}
-
 .tile:hover .tile-media img {
     transform: scale(1.04);
 }
@@ -765,7 +769,6 @@ main {
     border-top: 1px solid var(--sage);
 }
 
-/* Project 5: the About page social links use the same sage button style */
 /* Project 5: the contact card is centered; its small CONTACT label stays at the left */
 .contact-card {
     text-align: center;
@@ -793,6 +796,8 @@ main {
     padding: 0;
 }
 
+/* Project 5: the section buttons, About social links and send button share one
+   deep-sage outline style */
 .section-jump a,
 .contact-links a,
 .contact-form button {
@@ -867,13 +872,27 @@ main {
     outline-offset: 3px;
 }
 
-/* send button: shares the outline button style above, centered under the fields */
+/* Project 6 (instructor feedback): the send button is filled deep sage so it stands out
+   from the outline social buttons as the main action; it turns wine on hover */
 .contact-form button {
     align-self: center;
     margin-top: 1.5rem;
-    background-color: transparent;
+    background-color: var(--sage-deep);
+    color: var(--paper);
     font-family: inherit;
     cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: var(--wine);
+    border-color: var(--wine);
+}
+
+/* Project 6: privacy note under the send button */
+.form-note {
+    margin: 0.75rem auto 0;
+    font-size: 0.8rem;
+    text-align: center;
 }
 
 /* honeypot: hidden from people, screen readers and the Tab key */

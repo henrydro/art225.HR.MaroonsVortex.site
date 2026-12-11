@@ -38,7 +38,7 @@
     <main id="main">
 
         <!-- ABOUT: who makes the site and what it is -->
-        <section class="panel bill-frame corner-mark" aria-labelledby="about-title">
+        <section class="panel corner-mark" aria-labelledby="about-title">
             <p class="label">Series 2026</p>
             <h1 id="about-title">About</h1>
             <!-- Project 5: photo beside the about text, same image-beside-text layout as the Works panels -->
@@ -54,7 +54,8 @@
         </section>
 
         <!-- CONTACT: message form (Web3Forms) and social links as buttons -->
-        <section class="panel bill-frame contact-card" aria-labelledby="contact-title">
+        <!-- Project 6: id="contact" is where the footer Contact link lands -->
+        <section id="contact" class="panel contact-card" aria-labelledby="contact-title">
             <p class="label">Contact</p>
             <h2 id="contact-title">Send a Message</h2>
             <p>Contact me here if you would like to ask questions about my work, get a commissioned design, make a friend or get help with an order.</p>
@@ -92,6 +93,8 @@
                 <textarea id="cf-message" name="message" rows="6" placeholder="Pick a subject above, then write your message here." required></textarea>
 
                 <button type="submit">Send Message</button>
+                <!-- Project 6: privacy note under the send button -->
+                <p class="form-note">Your message reaches my Gmail through Web3Forms. I will never send you spam, only reply to your messages.</p>
             </form>
 
             <ul class="contact-links">
@@ -106,6 +109,8 @@
     <footer class="site-footer">
         <div class="wrapper footer-inner">
             <ul class="footer-links">
+                <!-- Project 6: text link that jumps to the contact form on the About page -->
+                <li><a class="footer-contact" href="about.html#contact">Contact</a></li>
                 <!-- Project 5: icons instead of words; the alt text gives each link its name for screen readers -->
                 <li><a href="https://www.instagram.com/maroonsvortex/" target="_blank" rel="noopener"><img src="images/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
                 <li><a href="https://www.youtube.com/@maroonsvortex" target="_blank" rel="noopener"><img src="images/icon-youtube.svg" alt="YouTube" width="24" height="24"></a></li>
