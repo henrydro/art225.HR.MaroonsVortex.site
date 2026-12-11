@@ -1,9 +1,12 @@
 /* =========================================================
-   MaroonsVortex stylesheet (new dollar-bill style)
+   MaroonsVortex stylesheet (dollar-bill style)
    Henry Rolph
    styles.css, used by all four pages
    ART 225 Project 6 (refined from Projects 4 and 5)
-   Changes are marked with "Project 5:" or "Project 6:" comments.
+   Changes are marked "Project 5:", "Project 6:" or "Redesign:".
+   The Redesign: a full-screen photo hero with a wax seal, paper
+   sections on the guilloche with lighter frames, double-rule bill
+   borders between sections, and seal pins at their top corners.
 
    HOW THIS FILE IS ORGANIZED
    Mobile first: every rule above the media queries is the
@@ -54,13 +57,12 @@ img {
 
     --bronze: #9A7414;
 
-    /* Project 5: cut-out corners. --corner is the radius of the cut (bigger from 768px up);
-       --corner-art is my guilloche favicon, made in Affinity (images/guilloche-favicon.svg).
-       Project 6: the SVG code is written right here (a data URI) instead of linking the file,
-       because iPhone browsers sometimes drew a panel blank when the mask's image file
-       loaded late. The long line is the same SVG, with < > and # written as %3C %3E %23. */
-    --corner: 32px;
-    --corner-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg transform='matrix(0.948736,0,0,0.948736,400,400)'%3E%3Cg transform='matrix(1,0,0,1,-666.666667,-666.666667)'%3E%3Cg transform='matrix(1.333333,0,0,1.333333,0,0)'%3E%3Cg transform='matrix(2.898177,1.883931,-1.883931,2.898177,-11.180032,-1910.182819)'%3E%3Cpath d='M504,594C454.328,594 414,553.672 414,504C414,454.328 454.328,414 504,414C479.164,414 458.435,434.17 459,459C460.025,504.053 507.024,492.021 507,522.498C507,534.088 497.59,543.498 486,543.498C474.41,543.498 465,534.088 465,522.498C465,510.908 474.41,501.498 486,501.498C461.164,501.498 459,524.164 459,549C459,573.836 479.164,594 504,594ZM504,414C553.672,414 594,454.328 594,504C594,553.672 553.672,594 504,594C528.836,594 549.006,573.836 549,549C548.989,504.023 500.985,516.023 501,485.5C501,473.91 510.41,464.5 522,464.5C533.59,464.5 543,473.91 543,485.5C543,497.09 533.59,506.5 522,506.5C546.836,506.5 549,483.836 549,459C549,434.164 528.836,414 504,414Z' style='fill:rgb(15,37,0);'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    /* images/guilloche-favicon.svg written as a data URI, for the seal pins */
+    --mark-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg transform='matrix(0.948736,0,0,0.948736,400,400)'%3E%3Cg transform='matrix(1,0,0,1,-666.666667,-666.666667)'%3E%3Cg transform='matrix(1.333333,0,0,1.333333,0,0)'%3E%3Cg transform='matrix(2.898177,1.883931,-1.883931,2.898177,-11.180032,-1910.182819)'%3E%3Cpath d='M504,594C454.328,594 414,553.672 414,504C414,454.328 454.328,414 504,414C479.164,414 458.435,434.17 459,459C460.025,504.053 507.024,492.021 507,522.498C507,534.088 497.59,543.498 486,543.498C474.41,543.498 465,534.088 465,522.498C465,510.908 474.41,501.498 486,501.498C461.164,501.498 459,524.164 459,549C459,573.836 479.164,594 504,594ZM504,414C553.672,414 594,454.328 594,504C594,553.672 553.672,594 504,594C528.836,594 549.006,573.836 549,549C548.989,504.023 500.985,516.023 501,485.5C501,473.91 510.41,464.5 522,464.5C533.59,464.5 543,473.91 543,485.5C543,497.09 533.59,506.5 522,506.5C546.836,506.5 549,483.836 549,459C549,434.164 528.836,414 504,414Z' style='fill:rgb(15,37,0);'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+    /* guilloche gap between sections (the bill border) and the pin size */
+    --band: 2.5rem;
+    --pin: 18px;
 }
 
 
@@ -167,64 +169,34 @@ a:focus-visible {
 }
 
 
-/* ===== 4. PANELS =====
-   Framed sheets of paper sitting on the guilloche (news-board, hub, section panels).
-   At most 75rem wide and centered. */
+/* ===== 4. SECTIONS (redesign) =====
+   Each section is a sheet of paper on the guilloche, at most 75rem wide.
+   Lighter frame than before: thin ink sides, with a double ink rule on the top
+   and bottom edges, so the guilloche gap between two sections (--band) reads
+   like the border of a banknote.
+   Seal pins: the guilloche mark painted into both top corners as background
+   images (not a mask, which made panels vanish on iPhones). */
 
-/* Project 5: CUT-OUT CORNERS, as if each corner of the page was cut away.
-   A circle centered on each corner point (radius --corner) is removed from the panel,
-   so the guilloche page shows through the quarter-circle notch. A thin ink line
-   follows the curve, and the favicon art sits inside the notch.
-   How it works:
-   1. background: the art and the ink curves are painted onto the panel corners.
-      background-origin: border-box measures positions from the outer edge.
-   2. mask: decides which parts of the panel are visible. The four radial gradients
-      are see-through inside each corner circle and solid everywhere else;
-      "intersect" combines them so all four corners are cut. The art is added back
-      on top ("add"), so it stays visible inside its notch.
-   Every panel gets the cut, but the mark only shows on panels with the class
-   corner-mark in their HTML (the top panel of each page and the Featured board).
-   --mark is "none" (no image) by default; .corner-mark switches it to the art. */
 .panel {
-    width: calc(100% - 2 * var(--gap));
     max-width: 75rem;
-    margin: var(--gap-board) auto 0;
-    padding: 1.25rem;
+    margin: var(--band) auto 0;
+    padding: 2rem 1.25rem 1.25rem;
+    border-left: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    border-top: 5px double var(--ink);
+    border-bottom: 5px double var(--ink);
     background-color: var(--paper);
-    border: 5px solid var(--ink);
-
-    --mark: none;
-
-    /* The mark sits 5px in from both edges (clear of the 5px ink border, which is
-       drawn on top of backgrounds) at half the cut's radius, which leaves a clear
-       gap between the mark and the curved line */
-    --art-size: calc(var(--corner) / 2);
-
-    background-origin: border-box;
-    background-image:
-        var(--mark), var(--mark), var(--mark), var(--mark),
-        radial-gradient(circle at 0 0, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner)),
-        radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner)),
-        radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner)),
-        radial-gradient(circle at 100% 100%, transparent calc(var(--corner) - 2px), var(--ink) calc(var(--corner) - 2px), var(--ink) var(--corner), transparent var(--corner));
-    background-position: left 5px top 5px, right 5px top 5px, left 5px bottom 5px, right 5px bottom 5px, 0 0, 0 0, 0 0, 0 0;
-    background-size: var(--art-size), var(--art-size), var(--art-size), var(--art-size), 100%, 100%, 100%, 100%;
+    background-image: var(--mark-art), var(--mark-art);
+    background-position: left 6px top 6px, right 6px top 6px;
+    background-size: var(--pin);
     background-repeat: no-repeat;
-
-    mask:
-        var(--mark) left 5px top 5px / var(--art-size) no-repeat,
-        var(--mark) right 5px top 5px / var(--art-size) no-repeat,
-        var(--mark) left 5px bottom 5px / var(--art-size) no-repeat,
-        var(--mark) right 5px bottom 5px / var(--art-size) no-repeat,
-        radial-gradient(circle at 100% 100%, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
-        radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
-        radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px)),
-        radial-gradient(circle at 0 0, transparent calc(var(--corner) - 2px), #000 calc(var(--corner) - 2px));
-    mask-composite: add, add, add, add, intersect, intersect, intersect, add;
 }
 
-.corner-mark {
-    --mark: var(--corner-art);
+/* section titles sit on a double ink rule, like the lines on a bill */
+.panel h1,
+.panel h2 {
+    padding-bottom: 0.5rem;
+    border-bottom: 3px double var(--ink);
 }
 
 
@@ -294,16 +266,15 @@ a:focus-visible {
     color: var(--bronze);
 }
 
-/* Project 5: the current page gets the sage underline on phones too
-   (before, it only turned sage, which looked like the dimmed items) */
+/* Project 5: the current page gets an underline on phones too, so it doesn't
+   look like the dimmed items (Project 6: the underline is bronze) */
 .main-nav a[aria-current="page"] {
     color: var(--paper);
     border-bottom-color: var(--bronze);
 }
 
-/* Project 5: pages that don't exist yet. A solid muted pink replaces opacity 0.55
-   (which failed contrast at 4.01:1; this is 5.2:1), and a visible "soon" replaces
-   the hover-only title tooltip, which phones and screen readers never showed. */
+/* Project 5: pages that don't exist yet: solid muted pink (5.2:1 contrast; the old
+   0.55 opacity failed at 4.01:1) and a visible "soon" instead of a hover-only tooltip */
 .main-nav .soon {
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
@@ -406,7 +377,7 @@ a:focus-visible {
    100svh is the screen height, minus both bars and a 10px gap above and below. */
 
 main {
-    padding: calc(var(--header-h) + var(--gap)) var(--gap) var(--gap-board);
+    padding: var(--header-h) var(--gap) var(--band);
 }
 
 .full-screen {
@@ -419,18 +390,37 @@ main {
 
 
 /* ===== 8. HOME: HERO =====
-   My newest artwork behind the site statement. The image sits behind the text
-   (z-index -1) at 40% opacity, so the wine background darkens it. */
+   A full-color photo behind the site statement (z-index -1 puts it behind the
+   text), with a wine fade so the text stays readable. */
 
 .hero {
     position: relative;
     z-index: 0;
     overflow: hidden;
-    padding: 2.5rem 1.5rem;
     background-color: var(--wine);
-    border: 5px solid var(--ink);
-    outline: 1px solid var(--paper);
-    outline-offset: -12px;
+}
+
+/* Redesign: the hero fills the whole first screen edge to edge (the negative side
+   margins undo main's padding), with the statement at the bottom left, clear of the
+   phone's bottom nav. Its bottom edge is a double ink rule, the top of the first
+   bill border. */
+.hero.full-screen {
+    justify-content: flex-end;
+    min-height: calc(100svh - var(--header-h));
+    margin: 0 calc(-1 * var(--gap));
+    padding: 2rem max(1.25rem, calc((100% - 75rem) / 2)) calc(var(--footer-h) + 2rem);
+    border-bottom: 5px double var(--ink);
+}
+
+.hero-mark {
+    position: absolute;
+    top: 2rem;
+    right: max(1.25rem, calc((100% - 75rem) / 2));
+    width: 8rem;
+    height: auto;
+    /* Redesign: contact shadow, a tight dark shadow right under the edge plus a
+       faint wide one, so the seal reads as resting on the photo, not floating */
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
 }
 
 .hero-image {
@@ -441,8 +431,18 @@ main {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.4;
     image-rendering: pixelated;
+}
+
+/* Redesign: WINE FADE. A wine gradient rising from the bottom left, over the
+   photo and under the text (same z-index as the photo, but painted after it),
+   so the statement always sits on a dark, even background */
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(to top right, rgba(92, 24, 56, 0.95) 0%, rgba(92, 24, 56, 0.7) 30%, rgba(92, 24, 56, 0) 65%);
 }
 
 .hero .label {
@@ -478,8 +478,23 @@ main {
 /* ===== 9. HOME: FEATURED NEWS-BOARD =====
    Grid of tiles: one column on phones, in the order from my mobile wireframe. */
 
+/* Redesign: the Featured board is the one spot set straight on the guilloche:
+   no paper sheet behind it, just its pins, a paper title tag and paper tile cards */
+.featured {
+    padding-left: 0;
+    padding-right: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+/* the title tag is centered: fit-content makes it only as wide as its text,
+   and auto side margins center it */
 .featured h2 {
-    margin-bottom: 1.5rem;
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 0.25rem 1rem;
+    border: 2px solid var(--ink);
+    background-color: var(--paper);
 }
 
 .news-board {
@@ -497,9 +512,9 @@ main {
 .tile--wip      { order: 6; }
 
 
-/* ===== 10. TILES AND WORKS (shared by both pages) =====
-   Each tile and work stacks its parts with flexbox. Image boxes are 4:3 with a small
-   bill frame; .tile-media--video makes a 16:9 box and .tile-media--mark shows a logo whole.
+/* ===== 10. TILES AND WORKS (Home, Works and WIP) =====
+   Each tile and work stacks its parts with flexbox. Image boxes are 4:3 with a thin
+   ink frame; .tile-media--video makes a 16:9 box and .tile-media--mark shows a logo whole.
    overflow: hidden crops images of a different shape to fit the box. */
 
 .tile,
@@ -518,9 +533,8 @@ main {
 .tile-media {
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border: 3px solid var(--ink);
-    outline: 1px solid var(--ink);
-    outline-offset: -7px;
+    /* Redesign: one thin frame instead of the double bill frame */
+    border: 1px solid var(--ink);
     background-color: var(--paper);
 }
 
@@ -635,6 +649,10 @@ main {
    (which is position: relative), so a tap on the image or title opens the section. */
 .tile {
     position: relative;
+    /* Redesign: each tile is a small paper card on the guilloche */
+    padding: 1rem;
+    border: 2px solid var(--ink);
+    background-color: var(--paper);
 }
 
 .tile .tile-link::after {
@@ -696,10 +714,9 @@ main {
        outer two share the rest (minmax(0, 1fr) keeps them equal even with the long
        word CLOTHING), so Video and Clothing reach right up to the ring */
     grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
-    /* Project 5: the buttons now stretch to fill their areas: Art spans the whole top row,
-       Video and Clothing run from the ring out to the panel edge, and Design and Code
-       each take half of the bottom row. stretch (instead of center) makes each
-       button fill its grid area. The 44rem cap was removed so the hub fills the panel. */
+    /* Project 5: the buttons stretch to fill their areas: Art spans the top row,
+       Video and Clothing run from the ring to the panel edge, and Design and Code
+       each take half of the bottom row. */
     grid-template-areas:
         "art    art    art    art     "
         "video  ring   ring   clothing"
@@ -853,7 +870,7 @@ main {
     color: var(--sage-deep);
 }
 
-/* fields: ink bill-frame border on paper; font: inherit so they use Chivo, and 1rem
+/* fields: ink border on paper; font: inherit so they use Chivo, and 1rem
    keeps phones from zooming in when a field is tapped */
 .contact-form input,
 .contact-form select,
@@ -938,7 +955,7 @@ main {
     :root {
         --header-h: 4.5rem;
         --footer-h: 2.75rem;
-        --corner: 48px;
+        --pin: 26px;
     }
 
     /* Project 5: full-strength guilloche on bigger screens */
@@ -1019,11 +1036,18 @@ main {
     }
 
     .panel {
-        padding: 2rem;
+        padding: 2.75rem 2rem 2rem;
+        background-position: left 8px top 8px, right 8px top 8px;
     }
 
-    .hero {
-        padding: 5rem 4rem;
+    .featured {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .hero-mark {
+        top: 3rem;
+        width: 16rem;
     }
 
     .hero h1 {
